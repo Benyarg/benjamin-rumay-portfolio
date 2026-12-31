@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -12,7 +13,18 @@ export function Header() {
       </a>
 
       <header className="site-header" id="mainNav">
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-5 py-4 sm:px-8 lg:px-12 min-h-[72px]">
+        <div
+          className="
+            mx-auto flex w-full max-w-[1440px]
+            min-[1600px]:max-w-[1600px]
+            min-[2000px]:max-w-[1720px]
+            items-center justify-between gap-3
+            px-5 py-4 sm:px-8 lg:px-12
+            min-[1600px]:px-16
+            min-[2000px]:px-20
+            min-h-[72px]
+          "
+        >
           <Link
             href="/"
             className="brand header-brand"
@@ -34,7 +46,15 @@ export function Header() {
 
       <noscript>
         <nav
-          className="mx-auto flex w-full max-w-[1440px] flex-wrap gap-3 px-5 py-3 sm:px-8 lg:px-12"
+          className="
+            mx-auto flex w-full max-w-[1440px]
+            min-[1600px]:max-w-[1600px]
+            min-[2000px]:max-w-[1720px]
+            flex-wrap gap-3
+            px-5 py-3 sm:px-8 lg:px-12
+            min-[1600px]:px-16
+            min-[2000px]:px-20
+          "
           aria-label="Navegación sin JavaScript"
         >
           {navigation.map(({ id, label }) => (

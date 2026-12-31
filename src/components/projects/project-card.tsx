@@ -1,8 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-
 import { ArrowUpRight } from 'lucide-react';
-
 import type { Project } from '@/types/portfolio';
 
 export function ProjectCard({
@@ -13,19 +11,51 @@ export function ProjectCard({
   prominent?: boolean;
 }) {
   const title = project.shortTitle || project.title;
+  const isComingSoon =
+    project.slug === 'planoria' || project.slug === 'kaphiy';
 
-  const isComingSoon = project.slug === 'planoria' || project.slug === 'kaphiy';
+  // Desktop: máximo 4 tecnologías.
+  const desktopTechnologies = project.technologies.slice(0, 4);
+  const desktopRemaining = Math.max(
+    0,
+    project.technologies.length - desktopTechnologies.length
+  );
+
+  // Móvil y tablet: máximo 2 tecnologías destacadas.
+  const configuredFeatured = Array.from(
+    new Set(
+      (project.featuredTechnologies ?? []).filter((tech) =>
+        project.technologies.includes(tech)
+      )
+    )
+  ).slice(0, 2);
+
+  const featuredTechnologies =
+    configuredFeatured.length > 0
+      ? configuredFeatured
+      : project.technologies.slice(0, 2);
+
+  const mobileRemaining = Math.max(
+    0,
+    project.technologies.length - featuredTechnologies.length
+  );
 
   return (
     <article
-      className={['project-card', 'panel', 'reveal', prominent ? 'project-prominent' : '']
+      className={[
+        'project-card',
+        'panel',
+        'reveal',
+        prominent ? 'project-prominent' : '',
+      ]
         .filter(Boolean)
         .join(' ')}
     >
       <Link
         href={`/proyectos/${project.slug}`}
         className={
-          'project-brand' + (project.slug === 'atrium' ? ' project-brand-dark' : '')
+          'project-brand' +
+          (project.slug === 'atrium' ? ' project-brand-dark' : '')
         }
         aria-label={`Ver proyecto ${title}`}
       >
@@ -58,15 +88,39 @@ export function ProjectCard({
         <p>{project.summary}</p>
 
         {project.technologies.length > 0 && (
-          <ul className="tags" aria-label={`Tecnologías de ${project.title}`}>
-            {project.technologies.slice(0, 4).map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
+          <>
+            {/* Desktop: 4 tecnologías */}
+            <ul
+              className="tags project-technologies--desktop"
+              aria-label={`Tecnologías de ${project.title}`}
+            >
+              {desktopTechnologies.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
 
-            {project.technologies.length > 4 && (
-              <li>+{project.technologies.length - 4}</li>
-            )}
-          </ul>
+              {desktopRemaining > 0 && (
+                <li className="project-tags-more">
+                  +{desktopRemaining}
+                </li>
+              )}
+            </ul>
+
+            {/* Tablet y móvil: 2 tecnologías */}
+            <ul
+              className="tags project-technologies--compact"
+              aria-label={`Tecnologías principales de ${project.title}`}
+            >
+              {featuredTechnologies.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+
+              {mobileRemaining > 0 && (
+                <li className="project-tags-more">
+                  +{mobileRemaining}
+                </li>
+              )}
+            </ul>
+          </>
         )}
       </div>
 
@@ -77,7 +131,6 @@ export function ProjectCard({
 
             <div className="coming-soon-content">
               <strong>Disponible próximamente</strong>
-
               <span>Proyecto actualmente en desarrollo</span>
             </div>
           </div>

@@ -16,6 +16,7 @@ export type Project = {
   category: string;
   technologies: string[];
   featured?: boolean;
+  featuredTechnologies?: string[];
   status?: string;
   logo?: string;
   preview?: ProjectImage;

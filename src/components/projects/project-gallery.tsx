@@ -40,40 +40,48 @@ export function ProjectGallery({
 
   return (
     <>
-      <div className="gallery-grid">
+      <div className="case-gallery-grid">
         {images.map((image, index) => (
-          <figure className="gallery-item panel group" key={image.src}>
+          <figure key={image.src} className="case-gallery-card group">
             <a
               href={image.src}
               target="_blank"
               rel="noopener noreferrer"
-              className="gallery-trigger overflow-hidden block"
+              className="case-gallery-trigger"
               aria-label={`Ampliar: ${image.caption}`}
               aria-haspopup="dialog"
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
                   return;
                 }
-
                 event.preventDefault();
                 openImage(index);
               }}
             >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                sizes="(max-width: 767px) 92vw, 580px"
-                className="transition-transform duration-700 ease-out group-hover:scale-105"
-              />
+              <div className="case-gallery-bar">
+                <span className="case-gallery-dot" />
+                <span className="case-gallery-dot" />
+                <span className="case-gallery-dot" />
+                <span className="case-gallery-url">vista-{index + 1}</span>
+              </div>
+
+              <div className="case-gallery-image-wrap">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  sizes="(max-width: 767px) 94vw, 660px"
+                  className="case-gallery-img"
+                />
+              </div>
 
               <span className="expand-icon" aria-hidden="true">
-                <Expand size={18} />
+                <Expand size={15} />
               </span>
             </a>
 
-            <figcaption>
+            <figcaption className="case-gallery-caption">
               <span className="small-label">
                 {image.kind === 'screenshot'
                   ? 'Captura real'
@@ -81,7 +89,6 @@ export function ProjectGallery({
                     ? 'Montaje del sitio'
                     : 'Propuesta visual'}
               </span>
-
               <p>{image.caption}</p>
             </figcaption>
           </figure>
@@ -103,7 +110,6 @@ export function ProjectGallery({
             event.preventDefault();
             move(1);
           }
-
           if (event.key === 'ArrowLeft') {
             event.preventDefault();
             move(-1);
@@ -112,7 +118,6 @@ export function ProjectGallery({
       >
         <div className="lightbox-header">
           <h3 id="gallery-dialog-title">{title} · Galería</h3>
-
           <button
             className="icon-button"
             type="button"
@@ -145,9 +150,8 @@ export function ProjectGallery({
                 <ChevronLeft aria-hidden="true" />
               </button>
 
-              <div aria-live="polite">
+              <div aria-live="polite" className="lightbox-caption">
                 <p>{current.caption}</p>
-
                 <span>
                   {(selected ?? 0) + 1} / {images.length}
                 </span>

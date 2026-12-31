@@ -1,13 +1,22 @@
+
 import Image from 'next/image';
 import { FolderKanban, Terminal, UserRound } from 'lucide-react';
 import { profile } from '@/data/profile';
 
 export function Hero() {
   return (
-    <section 
-      id="hero" 
-      aria-labelledby="hero-title" 
-      className="mx-auto grid w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 hero"
+    <section
+      id="hero"
+      aria-labelledby="hero-title"
+      className="
+        mx-auto grid w-full max-w-[1440px]
+        min-[1600px]:max-w-[1600px]
+        min-[2000px]:max-w-[1720px]
+        px-5 sm:px-8 lg:px-12
+        min-[1600px]:px-16
+        min-[2000px]:px-20
+        hero
+      "
     >
       <div className="hero-copy">
         <p className="availability">
@@ -44,6 +53,7 @@ export function Hero() {
             <FolderKanban size={20} aria-hidden="true" />
             Ver mis proyectos
           </a>
+
           <a href="#about" className="button button-outline btn-ripple">
             <UserRound size={20} aria-hidden="true" />
             Conocer mi perfil
@@ -55,15 +65,14 @@ export function Hero() {
         <figure className="hero-photo">
           <div className="photo-image image-container">
             <Image
-              src="/images/benjamin-rumay.webp"
-              alt="Benjamin Rumay, Software Developer"
-              width={1264}
-              height={848}
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 800px, 850px"
-              quality={85}
-              priority
-              className="profile-image profile-photo"
-            />
+  src="/images/benjamin-rumay.webp"
+  alt="Benjamin Rumay, Software Developer"
+  width={1264}
+  height={848}
+  priority
+  unoptimized
+  className="profile-image profile-photo"
+/>
             <span className="image-shine" aria-hidden="true" />
           </div>
 
@@ -71,6 +80,7 @@ export function Hero() {
             <span className="photo-icon">
               <Terminal size={21} aria-hidden="true" />
             </span>
+
             <span>
               <strong>Disponible</strong>
               <span>Software Developer</span>
